@@ -6,64 +6,100 @@
   <title>Manual de Operaciones · Agencia Textil</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin:0; padding:20px; background:#eef0f4; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; color:#18181b; display:flex; flex-direction:column; align-items:center; gap:14px; }
-    .sheet { width:100%; max-width:794px; background:#fff; border-radius:14px; border:1px solid #e2e5ec; box-shadow:0 12px 32px rgba(0,0,0,0.08); padding:28px 32px; display:flex; flex-direction:column; gap:18px; }
-    .hdr { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #18181b; padding-bottom:14px; gap:16px; }
-    .brand { display:flex; align-items:center; gap:12px; }
-    .brand img { width:44px; height:44px; object-fit:contain; filter:brightness(0); }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; }
-    .lbl { font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; margin-bottom:4px; }
-    .val { font-size:14px; font-weight:750; color:#0f172a; }
+    body { margin:0; padding:18px; background:#e5e8e6; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; color:#132322; display:flex; flex-direction:column; align-items:center; gap:14px; }
+    .sheet { width:100%; max-width:794px; background:#f3f4f1; border-radius:14px; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,0.12); border:1px solid #d4d8d6; }
+    .hero { background:#142b29; color:#fff; padding:24px 26px 18px; display:flex; align-items:flex-start; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    .mini-card { background:#eef1ee; color:#142b29; border-radius:10px; padding:12px 14px; min-width:154px; text-align:center; }
+    .sec-body { padding:18px 24px 22px; display:flex; flex-direction:column; gap:16px; }
+    .sec-head { display:flex; align-items:center; gap:7px; margin-bottom:6px; }
+    .sec-num { background:#142b29; color:#fff; font-size:9.5px; font-weight:800; padding:2px 6px; border-radius:4px; }
+    .sec-lbl { font-size:10px; font-weight:800; letter-spacing:0.1em; color:#5c6b69; text-transform:uppercase; }
+    .grid3 { display:grid; grid-template-columns:1fr 1.1fr 1fr; gap:9px; }
+    .grid4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .card { background:#fff; border:1px solid #d9dedb; border-radius:9px; padding:10px 12px; }
+    .card-dark { background:#142b29; color:#fff; border-radius:9px; padding:10px 12px; }
+    .step-card { background:#fff; border:1px solid #d9dedb; border-radius:8px; padding:9px 12px; display:flex; gap:10px; align-items:flex-start; }
+    .dot { min-width:22px; height:22px; border-radius:999px; font-size:10px; font-weight:800; display:grid; place-items:center; }
     .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
-    .btn { width:100%; max-width:794px; height:44px; border:none; border-radius:12px; background:#18181b; color:#fff; font-size:14px; font-weight:800; cursor:pointer; }
-    @page { size: A4; margin: 12mm; }
-    @media print { body { background:#fff; padding:0; } .btn { display:none; } .sheet { box-shadow:none; border:none; max-width:none; padding:0; } }
+    .btn { width:100%; max-width:794px; height:44px; border:none; border-radius:12px; background:#142b29; color:#fff; font-size:14px; font-weight:800; cursor:pointer; }
+    @media (max-width:640px) { .grid3, .grid4, .grid2 { grid-template-columns:1fr 1fr; } }
+    @page { size: A4; margin: 8mm; }
+    @media print { body { background:#fff; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .btn { display:none; } .sheet { box-shadow:none; border:none; max-width:none; } }
   </style>
 </head>
 <body>
   <div class="sheet">
-    <div class="hdr">
-      <div class="brand">
-        <img src="./logo.png" alt="Agencia Textil" />
-        <div>
-          <div style="font-size:18px; font-weight:900; letter-spacing:0.05em;">AGENCIA TEXTIL</div>
-          <div style="font-size:11px; font-weight:700; color:#52525b; text-transform:uppercase;">Manual de Operaciones Oficial</div>
-          <div class="mono" style="font-size:11px; font-weight:700; color:#27272a;">Tel: 095 946 1932 · Ambato, Ecuador</div>
+    <div class="hero">
+      <div style="flex:1; min-width:220px;">
+        <div style="font-size:10px; font-weight:800; letter-spacing:0.14em; color:#9ec5be; text-transform:uppercase; margin-bottom:6px;">| GUÍA VISUAL / OPERACIONES</div>
+        <div style="font-size:28px; font-weight:900; line-height:1.08;">Manual de<br/>operaciones</div>
+        <div id="mDet" class="mono" style="margin-top:8px; font-size:13.5px; font-weight:750; color:#e2ecea;">—</div>
+        <div id="mMeta" style="margin-top:12px; font-size:9.5px; font-weight:700; letter-spacing:0.1em; color:#9ec5be; text-transform:uppercase;">N° MO-0001 · TEL: 095 946 1932</div>
+      </div>
+      <div class="mini-card">
+        <div style="font-size:9px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#475569; margin-bottom:8px;">Procedimiento</div>
+        <div style="display:flex; align-items:center; justify-content:center; gap:6px;">
+          <span style="width:22px; height:22px; border-radius:999px; background:#142b29; color:#fff; font-size:10px; font-weight:800; display:grid; place-items:center;">1</span>
+          <span style="width:16px; height:2px; background:#142b29;"></span>
+          <span style="width:22px; height:22px; border-radius:999px; background:#142b29; color:#fff; font-size:10px; font-weight:800; display:grid; place-items:center;">2</span>
+          <span style="width:16px; height:2px; background:#cbd5e1;"></span>
+          <span style="width:22px; height:22px; border-radius:999px; background:#cbd5e1; color:#fff; font-size:10px; font-weight:800; display:grid; place-items:center;">3</span>
+        </div>
+        <div id="mPrio" style="font-size:10px; font-weight:800; margin-top:8px; color:#166534;">PRIORIDAD NORMAL</div>
+      </div>
+    </div>
+
+    <div class="sec-body">
+      <div>
+        <div class="sec-head"><span class="sec-num">01</span><span class="sec-lbl">Identidad y control</span></div>
+        <div id="mCli" style="font-size:20px; font-weight:900; margin-bottom:8px;">—</div>
+        <div class="grid3">
+          <div class="card">
+            <div style="font-size:9px; font-weight:800; color:#64748b; text-transform:uppercase;">Código Cliente</div>
+            <div id="mCod" class="mono" style="font-size:14px; font-weight:850; margin-top:2px;">—</div>
+            <div style="font-size:10.5px; color:#64748b; margin-top:2px;">Agencia Textil</div>
+          </div>
+          <div class="card-dark">
+            <div style="font-size:9px; font-weight:800; color:#9ec5be; text-transform:uppercase;">Documento Oficial</div>
+            <div id="mNum" class="mono" style="font-size:15px; font-weight:900; margin-top:2px;">—</div>
+            <div id="mPrn" style="font-size:10.5px; color:#d2e3df; margin-top:2px;">Prenda: —</div>
+          </div>
+          <div class="card">
+            <div style="font-size:9px; font-weight:800; color:#64748b; text-transform:uppercase;">Fecha Entrega</div>
+            <div id="mEnt" class="mono" style="font-size:13.5px; font-weight:850; margin-top:2px;">—</div>
+            <div style="font-size:10.5px; color:#64748b; margin-top:2px;">Ambato, Ecuador</div>
+          </div>
         </div>
       </div>
-      <div style="text-align:right;">
-        <div id="mNum" class="mono" style="font-size:20px; font-weight:900;">N° MO-0001</div>
-        <div id="mCodCli" class="mono" style="font-size:12px; font-weight:750; color:#52525b; margin-top:2px;">—</div>
-        <div id="mPrio" style="display:inline-block; margin-top:6px; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:800; background:#e2e8f0;">Normal</div>
+
+      <div>
+        <div class="sec-head"><span class="sec-num">02</span><span class="sec-lbl">Especificaciones de entrega</span></div>
+        <div class="grid4">
+          <div class="card"><div style="font-size:9px; font-weight:800; color:#7c8b88;">01</div><div style="font-size:12px; font-weight:850; margin:2px 0;">Entrega</div><div id="mTipo" style="font-size:11px; color:#475569;">—</div></div>
+          <div class="card"><div style="font-size:9px; font-weight:800; color:#7c8b88;">02</div><div style="font-size:12px; font-weight:850; margin:2px 0;">Extensiones</div><div id="mExt" class="mono" style="font-size:10.5px; color:#475569;">—</div></div>
+          <div class="card"><div style="font-size:9px; font-weight:800; color:#7c8b88;">03</div><div style="font-size:12px; font-weight:850; margin:2px 0;">Tallaje</div><div id="mTal" style="font-size:11px; color:#475569;">—</div></div>
+          <div class="card"><div style="font-size:9px; font-weight:800; color:#7c8b88;">04</div><div style="font-size:12px; font-weight:850; margin:2px 0;">Talla Muestra</div><div id="mMue" style="font-size:11px; color:#475569;">—</div></div>
+        </div>
       </div>
-    </div>
 
-    <div class="box" style="background:#f1f5f9;">
-      <div class="lbl">Cliente y Diseño</div>
-      <div id="mCli" style="font-size:20px; font-weight:900;">—</div>
-      <div id="mDet" class="mono" style="font-size:14px; font-weight:750; color:#334155; margin-top:4px;">—</div>
-    </div>
+      <div>
+        <div class="sec-head"><span class="sec-num">03</span><span class="sec-lbl">Materiales y responsables</span></div>
+        <div class="grid2">
+          <div class="step-card" style="border-left:3px solid #142b29;"><span class="dot" style="background:#142b29; color:#fff;">01</span><div><div style="font-size:11.5px; font-weight:850;">Tela y encogimiento</div><div id="mTel" style="font-size:11.5px; color:#475569;">—</div></div></div>
+          <div class="step-card" style="border-left:3px solid #b47a4c;"><span class="dot" style="background:#f2e8df; color:#7c4f2a;">02</span><div><div style="font-size:11.5px; font-weight:850;">Creador del manual</div><div id="mCre" style="font-size:11.5px; color:#475569;">—</div></div></div>
+          <div class="step-card" style="border-left:3px solid #142b29;"><span class="dot" style="background:#e2e8e6; color:#142b29;">03</span><div><div style="font-size:11.5px; font-weight:850;">Diseñador asignado</div><div id="mDis" style="font-size:11.5px; color:#475569;">—</div></div></div>
+          <div class="step-card" style="border-left:3px solid #94a3a0;"><span class="dot" style="background:#e2e8e6; color:#142b29;">04</span><div><div style="font-size:11.5px; font-weight:850;">Registro</div><div id="mStamp" class="mono" style="font-size:11px; color:#475569;">—</div></div></div>
+        </div>
+      </div>
 
-    <div class="grid">
-      <div class="box"><div class="lbl">Fecha y Hora de Entrega</div><div id="mEnt" class="val mono">—</div></div>
-      <div class="box"><div class="lbl">Código de Prenda Física</div><div id="mPrn" class="val mono">—</div></div>
-      <div class="box"><div class="lbl">Tipo de Entrega</div><div id="mTipo" class="val">—</div></div>
-      <div class="box"><div class="lbl">Extensiones Digitales</div><div id="mExt" class="val mono">—</div></div>
-      <div class="box"><div class="lbl">Tallas</div><div id="mTal" class="val">—</div></div>
-      <div class="box"><div class="lbl">Talla de Muestra</div><div id="mMue" class="val">—</div></div>
-      <div class="box"><div class="lbl">Tela / Ancho Útil</div><div id="mTel" class="val">—</div></div>
-      <div class="box"><div class="lbl">Responsables</div><div id="mResp" class="val">—</div></div>
-    </div>
-
-    <div class="box">
-      <div class="lbl">Notas e Indicaciones</div>
-      <div id="mNot" class="val" style="font-weight:600; white-space:pre-wrap;">—</div>
-    </div>
-
-    <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px dashed #cbd5e1; padding-top:12px; font-size:11px; color:#64748b;">
-      <span>Documento de Producción · Agencia Textil</span>
-      <span id="mStamp" class="mono"></span>
+      <div style="background:#142b29; color:#fff; border-radius:9px; padding:12px 15px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+          <span style="background:#b47a4c; color:#fff; font-size:9px; font-weight:900; padding:2px 6px; border-radius:4px;">NOTA</span>
+          <span style="font-size:12px; font-weight:800;">Indicaciones de producción</span>
+        </div>
+        <div id="mNot" style="font-size:12px; color:#e2ecea; line-height:1.45;">—</div>
+      </div>
     </div>
   </div>
   <button class="btn" onclick="window.print()">Imprimir Formato A4 / Guardar PDF</button>
@@ -71,26 +107,28 @@
     const p = new URLSearchParams(location.search);
     const g = (k, d = '—') => (p.get(k) || '').trim() || d;
     const num = g('num', 'N° MO-0001');
+    const cod = g('cod');
     document.title = `${num} · Manual de Operaciones · Agencia Textil`;
     document.getElementById('mNum').textContent = num;
-    document.getElementById('mCodCli').textContent = g('cod');
-    const prio = g('prio', 'Normal');
-    const prioEl = document.getElementById('mPrio');
-    prioEl.textContent = prio;
-    if (prio.toLowerCase() === 'urgente') { prioEl.style.background = '#fee2e2'; prioEl.style.color = '#b91c1c'; }
-    else { prioEl.style.background = '#dcfce7'; prioEl.style.color = '#166534'; }
+    document.getElementById('mCod').textContent = cod;
+    document.getElementById('mMeta').textContent = `${num} · ${cod} · TEL: 095 946 1932`;
     document.getElementById('mCli').textContent = g('cli');
     document.getElementById('mDet').textContent = g('det');
     document.getElementById('mEnt').textContent = g('ent');
-    document.getElementById('mPrn').textContent = g('prn');
+    document.getElementById('mPrn').textContent = `Prenda: ${g('prn')}`;
     document.getElementById('mTipo').textContent = g('tipo');
     document.getElementById('mExt').textContent = g('ext');
     document.getElementById('mTal').textContent = g('tal');
     document.getElementById('mMue').textContent = g('mue');
     document.getElementById('mTel').textContent = g('tel');
-    document.getElementById('mResp').textContent = `Creador: ${g('cre', 'Asesoría')} · Diseñador: ${g('dis', 'Sin asignar')}`;
-    document.getElementById('mNot').textContent = g('not');
-    document.getElementById('mStamp').textContent = g('ts', '');
+    document.getElementById('mCre').textContent = g('cre', 'Asesoría');
+    document.getElementById('mDis').textContent = g('dis', 'Sin asignar');
+    document.getElementById('mNot').textContent = g('not', 'Seguir especificaciones estándar de moldería y entrega de Agencia Textil.');
+    document.getElementById('mStamp').textContent = g('ts', '—');
+    const prio = g('prio', 'Normal');
+    const prioEl = document.getElementById('mPrio');
+    prioEl.textContent = prio.toLowerCase() === 'urgente' ? 'PRIORIDAD URGENTE' : 'PRIORIDAD NORMAL';
+    prioEl.style.color = prio.toLowerCase() === 'urgente' ? '#b91c1c' : '#166534';
   </script>
 </body>
 </html>
