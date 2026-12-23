@@ -6,91 +6,99 @@
   <title>Manual de Operaciones · Agencia Textil</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin:0; padding:18px; background:#e5e8e6; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; color:#132322; display:flex; flex-direction:column; align-items:center; gap:14px; }
-    .sheet { width:100%; max-width:794px; background:#f3f4f1; border-radius:14px; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,0.12); border:1px solid #d4d8d6; }
-    .hero { background:#142b29; color:#fff; padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
-    .meta-card { background:#f4f7f6; color:#142b29; border-radius:12px; padding:11px 14px; min-width:250px; flex:0 1 290px; }
-    .sec-body { padding:18px 24px 22px; display:flex; flex-direction:column; gap:14px; }
-    .sec-head { display:flex; align-items:center; gap:7px; margin-bottom:7px; }
-    .sec-num { background:#142b29; color:#fff; font-size:9.5px; font-weight:800; padding:2px 6px; border-radius:4px; }
-    .sec-lbl { font-size:10px; font-weight:800; letter-spacing:0.1em; color:#5c6b69; text-transform:uppercase; }
-    .grid3 { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:9px; }
-    .grid4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
-    .grid2 { display:grid; grid-template-columns:1.3fr 0.7fr; gap:8px; }
-    .card { background:#fff; border:1px solid #d9dedb; border-radius:9px; padding:11px 12px; }
-    .card-dark { background:#142b29; color:#fff; border-radius:9px; padding:11px 12px; }
+    body { margin:0; padding:18px; background:#e5e7eb; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; color:#18181b; display:flex; flex-direction:column; align-items:center; gap:14px; }
+    .sheet { width:100%; max-width:794px; display:grid; grid-template-columns:235px 1fr; background:#ffffff; border-radius:4px; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,0.14); border:1px solid #d1d5db; min-height:580px; }
+    .side { background:#2d3135; color:#f4f4f5; padding:26px 20px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
+    .side-sec { padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.22); }
+    .side-lbl { font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#d1d5db; margin-bottom:7px; }
+    .main { background:#ffffff; padding:28px 28px 20px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
     .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
-    .btn { width:100%; max-width:794px; height:44px; border:none; border-radius:12px; background:#142b29; color:#fff; font-size:14px; font-weight:800; cursor:pointer; }
-    @media (max-width:640px) { .grid3, .grid4, .grid2 { grid-template-columns:1fr; } }
+    table { width:100%; border-collapse:collapse; }
+    th { text-align:left; padding:8px 10px; font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#111827; border-top:1.5px solid #1f2937; border-bottom:1.5px solid #1f2937; }
+    th:first-child { border-left:1.5px solid #1f2937; }
+    th:last-child { border-right:1.5px solid #1f2937; }
+    td { padding:10px 10px; border-bottom:1px solid #e5e7eb; font-size:12px; color:#111827; word-break:break-word; }
+    td:first-child { font-weight:700; color:#374151; width:38%; }
+    .btn { width:100%; max-width:794px; height:44px; border:none; border-radius:10px; background:#2d3135; color:#fff; font-size:14px; font-weight:800; cursor:pointer; }
+    @media (max-width:640px) { .sheet { grid-template-columns:1fr; } }
     @page { size: A4 portrait; margin: 10mm; }
     @media print { body { background:#fff; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .btn { display:none; } .sheet { box-shadow:none; border:none; max-width:none; } }
   </style>
 </head>
 <body>
   <div class="sheet">
-    <div class="hero">
-      <div style="display:flex; align-items:center; gap:14px; min-width:220px;">
-        <img src="logo.png" alt="Agencia Textil" style="width:44px; height:44px; object-fit:contain; filter:brightness(0) invert(1); flex-shrink:0;" onerror="this.style.display='none'" />
+    <div class="side">
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="side-sec" style="text-align:center;">
+          <img src="logo.png" alt="Agencia Textil" style="width:48px; height:48px; object-fit:contain; filter:brightness(0) invert(1); display:block; margin:0 auto 8px;" onerror="this.style.display='none'" />
+          <div style="font-size:12.5px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#ffffff;">AGENCIA TEXTIL</div>
+        </div>
+
+        <div class="side-sec">
+          <div class="side-lbl">CLIENTE</div>
+          <div id="mCli" style="font-size:13.5px; font-weight:800; color:#ffffff; line-height:1.3;">—</div>
+          <div id="mCod" class="mono" style="font-size:11px; color:#cbd5e1; margin-top:4px;"></div>
+          <div id="mPrn" class="mono" style="font-size:10.5px; color:#9ca3af; margin-top:3px;"></div>
+        </div>
+
+        <div class="side-sec">
+          <div class="side-lbl">RESPONSABLES</div>
+          <div style="font-size:10px; color:#9ca3af; text-transform:uppercase; letter-spacing:0.06em;">Creado por</div>
+          <div id="mCre" style="font-size:12px; font-weight:700; color:#ffffff; margin-bottom:8px;">—</div>
+          <div style="font-size:10px; color:#9ca3af; text-transform:uppercase; letter-spacing:0.06em;">Diseñador</div>
+          <div id="mDis" style="font-size:12px; font-weight:700; color:#ffffff;">Sin asignar</div>
+        </div>
+
         <div>
-          <div style="font-size:23px; font-weight:900; line-height:1.1; letter-spacing:-0.02em;">Manual de Operaciones</div>
-          <div style="margin-top:4px; font-size:10px; font-weight:700; letter-spacing:0.1em; color:#9ec5be; text-transform:uppercase;">AGENCIA TEXTIL · TEL: 095 946 1932</div>
+          <div class="side-lbl">NOTA</div>
+          <div id="mNot" style="font-size:11.5px; color:#d1d5db; line-height:1.45; word-break:break-word;">—</div>
         </div>
       </div>
-      <div class="meta-card">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:7px; border-bottom:1px solid #d8e1de;">
-          <span id="mNum" class="mono" style="font-size:14px; font-weight:900; color:#142b29;">—</span>
-          <span id="mPrio" style="font-size:9.5px; font-weight:900; padding:2px 8px; border-radius:999px; background:#dcfce7; color:#166534;">NORMAL</span>
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; margin-top:7px; font-size:11px;">
-          <div><div style="font-size:9px; font-weight:800; color:#64748b; text-transform:uppercase;">Inicio</div><div id="mIni" class="mono" style="font-weight:750;">—</div></div>
-          <div><div style="font-size:9px; font-weight:800; color:#64748b; text-transform:uppercase;">Entrega</div><div id="mEnt" class="mono" style="font-weight:750;">—</div></div>
-          <div style="grid-column:1 / -1;"><div style="font-size:9px; font-weight:800; color:#64748b; text-transform:uppercase;">Creado por</div><div id="mCre" style="font-weight:800;">—</div></div>
-        </div>
-      </div>
+
+      <div id="mDocSide" class="mono" style="font-size:10.5px; color:#9ca3af; letter-spacing:0.06em; text-align:center;">—</div>
     </div>
 
-    <div class="sec-body">
-      <div>
-        <div class="sec-head"><span class="sec-num">01</span><span class="sec-lbl">Cliente y diseño</span></div>
-        <div class="grid3">
-          <div class="card">
-            <div style="font-size:9px; font-weight:800; color:#64748b; text-transform:uppercase;">Cliente</div>
-            <div id="mCli" style="font-size:15px; font-weight:900; margin-top:3px;">—</div>
-            <div id="mCod" class="mono" style="font-size:11px; font-weight:700; color:#475569; margin-top:4px;"></div>
-            <div id="mPrn" class="mono" style="font-size:10.5px; color:#64748b; margin-top:2px;"></div>
-          </div>
-          <div class="card-dark">
-            <div style="font-size:9px; font-weight:800; color:#9ec5be; text-transform:uppercase;">Diseño</div>
-            <div id="mDet" class="mono" style="font-size:14px; font-weight:850; margin-top:3px; word-break:break-word;">—</div>
-          </div>
-          <div class="card">
-            <div style="font-size:9px; font-weight:800; color:#64748b; text-transform:uppercase;">Diseñador</div>
-            <div id="mDis" style="font-size:13px; font-weight:800; margin-top:4px;">Sin asignar</div>
+    <div class="main">
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div style="text-align:right;">
+          <div style="font-size:22px; font-weight:300; letter-spacing:0.14em; text-transform:uppercase; color:#111827; line-height:1.15;">MANUAL DE OPERACIONES</div>
+          <div style="display:inline-flex; align-items:center; gap:8px; margin-top:6px;">
+            <span id="mNum" class="mono" style="font-size:12px; font-weight:700; color:#4b5563;">—</span>
+            <span id="mPrio" style="font-size:9.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:#dcfce7; color:#166534;">NORMAL</span>
           </div>
         </div>
-      </div>
 
-      <div>
-        <div class="sec-head"><span class="sec-num">02</span><span class="sec-lbl">Entrega y tallaje</span></div>
-        <div class="grid4">
-          <div class="card"><div style="font-size:10px; font-weight:800; color:#64748b; text-transform:uppercase;">Entrega</div><div id="mTipo" style="font-size:12px; font-weight:750; margin-top:3px;">—</div></div>
-          <div class="card"><div style="font-size:10px; font-weight:800; color:#64748b; text-transform:uppercase;">Extensiones</div><div id="mExt" class="mono" style="font-size:11.5px; font-weight:750; margin-top:3px; word-break:break-word;">—</div></div>
-          <div class="card"><div style="font-size:10px; font-weight:800; color:#64748b; text-transform:uppercase;">Tallaje</div><div id="mTal" style="font-size:12px; font-weight:750; margin-top:3px;">—</div></div>
-          <div class="card"><div style="font-size:10px; font-weight:800; color:#64748b; text-transform:uppercase;">Talla Muestra</div><div id="mMue" style="font-size:12px; font-weight:750; margin-top:3px;">—</div></div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; gap:20px; flex-wrap:wrap; font-size:11.5px; color:#4b5563;">
+            <span><b style="color:#111827;">Inicio:</b> <span id="mIni" class="mono">—</span></span>
+            <span><b style="color:#111827;">Entrega:</b> <span id="mEnt" class="mono">—</span></span>
+          </div>
+          <div style="margin-top:6px;">
+            <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#6b7280;">Diseño</div>
+            <div id="mDet" class="mono" style="font-size:18px; font-weight:800; color:#111827; margin-top:2px; word-break:break-word;">—</div>
+          </div>
         </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ESPECIFICACIÓN</th>
+              <th>DETALLE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Entrega</td><td id="mTipo">—</td></tr>
+            <tr><td>Extensiones</td><td id="mExt" class="mono">—</td></tr>
+            <tr><td>Tallaje</td><td id="mTal">—</td></tr>
+            <tr><td>Talla Muestra</td><td id="mMue">—</td></tr>
+            <tr><td>Tela y Encogimiento</td><td id="mTel">—</td></tr>
+            <tr><td>Ancho Útil</td><td id="mAnc" class="mono">—</td></tr>
+          </tbody>
+        </table>
       </div>
 
-      <div>
-        <div class="sec-head"><span class="sec-num">03</span><span class="sec-lbl">Materiales</span></div>
-        <div class="grid2">
-          <div class="card" style="border-left:3px solid #142b29;"><div style="font-size:10px; font-weight:800; color:#64748b; text-transform:uppercase;">Tela y encogimiento</div><div id="mTel" style="font-size:12.5px; font-weight:750; margin-top:3px;">—</div></div>
-          <div class="card" style="border-left:3px solid #94a3a0;"><div style="font-size:10px; font-weight:800; color:#64748b; text-transform:uppercase;">Ancho útil</div><div id="mAnc" class="mono" style="font-size:12.5px; font-weight:750; margin-top:3px;">—</div></div>
-        </div>
-      </div>
-
-      <div style="background:#142b29; color:#fff; border-radius:9px; padding:11px 15px; display:flex; align-items:flex-start; gap:10px;">
-        <span style="background:#b47a4c; color:#fff; font-size:9px; font-weight:900; padding:3px 7px; border-radius:4px; flex-shrink:0; margin-top:1px;">NOTA</span>
-        <div id="mNot" style="font-size:12.5px; color:#e2ecea; line-height:1.45;">—</div>
+      <div style="border-top:1px solid #d1d5db; padding-top:12px; font-size:11px; color:#4b5563;">
+        <b style="color:#111827;">Agencia Textil</b> · Ambato, Ecuador · Tel: 095 946 1932
       </div>
     </div>
   </div>
@@ -101,14 +109,16 @@
     const num = g('num', 'N° MO-0001');
     document.title = `${num} · Manual de Operaciones · Agencia Textil`;
     document.getElementById('mNum').textContent = num;
+    document.getElementById('mDocSide').textContent = num;
     document.getElementById('mIni').textContent = g('ini', g('ts', '—'));
     const ent = g('ent', '—');
     const hor = g('hor', '');
     document.getElementById('mEnt').textContent = hor ? `${ent} · ${hor}` : ent;
     document.getElementById('mCre').textContent = g('cre', '—');
-    document.getElementById('mCli').textContent = g('cli');
+    const cli = g('cli');
+    document.getElementById('mCli').textContent = cli;
     const cod = g('cod', '');
-    document.getElementById('mCod').textContent = cod;
+    document.getElementById('mCod').textContent = (cod && !cli.toUpperCase().includes(cod.toUpperCase())) ? cod : '';
     const prn = g('prn', '');
     document.getElementById('mPrn').textContent = prn ? `Prenda: ${prn}` : '';
     document.getElementById('mDet').textContent = g('det');
