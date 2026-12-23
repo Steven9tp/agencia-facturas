@@ -61,7 +61,7 @@
     </div>
     <div style="position:relative;z-index:1;text-align:center;font-size:10.5px;color:#71717a;padding:0 18px 16px;">¡Gracias por su preferencia! · Ambato, Ecuador</div>
   </div>
-  <button class="btn" onclick="window.print()">Imprimir / Guardar PDF</button>
+  <button class="btn" onclick="window.print()">Imprimir</button>
   <script>
     const p = new URLSearchParams(location.search);
     const isBk = (p.get('co') || '').toLowerCase() === 'bk' || (p.get('co') || '').toLowerCase() === 'backster';
@@ -86,8 +86,13 @@
     document.getElementById('vRest').textContent = '$' + (p.get('r') || '0.00');
     const items = (p.get('it') || '').split('|').filter(Boolean);
     document.getElementById('vRows').innerHTML = items.length ? items.map(s => {
-      const [t, q, tot] = s.split('~');
-      return `<div style="display:grid;grid-template-columns:1fr 64px 40px 72px;gap:6px;padding:8px 0;border-bottom:1px solid #eee;font-size:13px;"><div style="font-weight:700;">${t || ''}</div><span style="text-align:right;font-family:monospace;">$${tot || '0.00'}</span><span style="text-align:center;">${q || '1'}</span><strong style="text-align:right;font-family:monospace;">$${tot || '0.00'}</strong></div>`;
+      const parts = s.split('~');
+      const hasSub = parts.length >= 4;
+      const t = parts[0] || '';
+      const sub = hasSub ? (parts[1] || '') : '';
+      const q = hasSub ? (parts[2] || '1') : (parts[1] || '1');
+      const tot = hasSub ? (parts[3] || '0.00') : (parts[2] || '0.00');
+      return `<div style="display:grid;grid-template-columns:1fr 64px 40px 72px;gap:6px;padding:8px 0;border-bottom:1px solid #eee;font-size:13px;align-items:start;"><div><div style="font-weight:700;">${t}</div>${sub ? `<div style="font-size:11px;color:#52525b;margin-top:2px;line-height:1.3;">${sub}</div>` : ''}</div><span style="text-align:right;font-family:monospace;">$${tot}</span><span style="text-align:center;">${q}</span><strong style="text-align:right;font-family:monospace;">$${tot}</strong></div>`;
     }).join('') : '<div style="text-align:center;color:#71717a;padding:12px 0;font-size:13px;">Comprobante registrado en Agencia Textil</div>';
   </script>
 </body>
